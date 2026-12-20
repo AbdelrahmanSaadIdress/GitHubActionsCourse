@@ -1,0 +1,32 @@
+name: Second Workflow
+on:
+  push:
+    branches:
+      - main
+      - "release/**"
+    paths:
+      - "src/**"
+      - "tests/**"
+      - "package.json"
+    
+  pull_request:
+    branches:
+        - main
+        - "release/**"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: print a welcome message
+        run: echo "Welcome to out Second Workflow!"
+
+      - name: Check files before uploading repo
+        run: ls -la
+      - name: checkout repo
+        uses: actions/checkout@v6.1.0
+      - name: Check files after uploading repo
+        run: ls -la
+
+      - name: Run tests
+        run: npm test
