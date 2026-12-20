@@ -3,6 +3,8 @@
 # src/test.sh
 EXPECTED="Hello, Test!"
 echo "Helllllllllllllllllllo"
+echo "Helllllllllllllllllllo"
+echo "Helllllllllllllllllllo"
 
 OUTPUT=$(node -e "console.log(require('./src/app')('Test'))")
 
